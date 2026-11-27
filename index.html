@@ -133,6 +133,61 @@
     #cert { display: block !important; }
   }
 
+  /* 캐릭터 고르기 */
+  .avpick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 16px; }
+  .avpick button { font-size: 38px; background: #f4f6ff; border: 3px solid transparent; border-radius: 14px; padding: 6px 0; }
+  .avpick button.on { border-color: #5468ff; background: #e6e9ff; transform: scale(1.06); }
+
+  /* 레벨 */
+  .lvbox { display: flex; gap: 14px; align-items: center; background: #fff; border-radius: 18px; padding: 12px 16px; margin: 10px 0 14px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+  .lvav { font-size: 46px; line-height: 1; }
+  .lvname { font-weight: 900; font-size: 19px; }
+  .expbar { height: 12px; background: #e5e9fa; border-radius: 999px; overflow: hidden; margin: 5px 0 3px; }
+  .expbar > div { height: 100%; background: linear-gradient(90deg,#5468ff,#a26bff); border-radius: 999px; transition: width .6s; }
+  .lvnext { font-size: 13px; color: var(--soft); }
+
+  /* 몬스터 전투 */
+  .arena { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 8px;
+    border-radius: 20px; padding: 12px 14px 14px; margin-bottom: 10px; color: #fff; overflow: hidden; }
+  .fighter { text-align: center; }
+  .av { font-size: 58px; line-height: 1.1; display: inline-block; }
+  .av.mon { font-size: 70px; }
+  .fname { font-weight: 800; font-size: 15px; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  .vs { font-weight: 900; font-size: 22px; opacity: .8; padding-bottom: 30px; }
+  .hpbar { height: 12px; background: rgba(0,0,0,.3); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+  .hpbar > div { height: 100%; width: 100%; background: linear-gradient(90deg,#ff5f6d,#ffc371); transition: width .4s; }
+  .av.attack { animation: attack .45s ease; }
+  @keyframes attack { 40% { transform: translateX(60px) scale(1.15); } }
+  .av.mon.attack { animation: mattack .45s ease; }
+  @keyframes mattack { 40% { transform: translateX(-60px) scale(1.15); } }
+  .av.hit { animation: shake .4s; filter: brightness(1.6); }
+  .av.dead { animation: dead .8s forwards; }
+  @keyframes dead { to { transform: rotate(90deg) translateY(10px); opacity: .5; } }
+  .dmg { position: absolute; right: 18%; top: 10px; font-size: 30px; font-weight: 900; color: #fff38a; text-shadow: 0 2px 0 #b35b00; opacity: 0; pointer-events: none; }
+  .dmg.show { animation: dmg 1s ease forwards; }
+  .dmg.ouch { left: 14%; right: auto; color: #fff; text-shadow: 0 2px 0 #b2342a; }
+  @keyframes dmg { 0% { opacity: 0; transform: translateY(10px) scale(.6); } 20% { opacity: 1; transform: translateY(-6px) scale(1.2); } 100% { opacity: 0; transform: translateY(-40px); } }
+
+  /* 타이머 */
+  .timer { position: relative; height: 26px; background: #dfe4f7; border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
+  .tbar { height: 100%; width: 100%; background: linear-gradient(90deg,#1f9d55,#7ad94c); border-radius: 999px; }
+  .tbar.mid { background: linear-gradient(90deg,#f5a300,#ffd54a); }
+  .tbar.low { background: linear-gradient(90deg,#e0453a,#ff8a65); }
+  .tbar.frozen { background: linear-gradient(90deg,#5cc4ff,#b8e8ff); }
+  .timer span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; font-weight: 800; color: #1f2440; }
+
+  /* 아이템 */
+  .items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+  .item { background: #fff; border: 2px solid #dde2f7; border-radius: 14px; padding: 8px 4px; font-weight: 800; font-size: 16px; color: var(--ink); line-height: 1.3; }
+  .item small { display: block; font-weight: 500; font-size: 12px; color: var(--soft); }
+  .item:disabled { opacity: .35; cursor: default; }
+  .item.active { border-color: #f5a300; background: #fff4d6; }
+  .choice.gone { opacity: .25; pointer-events: none; text-decoration: line-through; }
+  .lvup { position: fixed; inset: 0; background: rgba(20,24,60,.6); display: none; place-items: center; z-index: 60; }
+  .lvup.on { display: grid; animation: fade .3s; }
+  .lvup > div { background: #fff; border-radius: 24px; padding: 28px 34px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+  .lvup .big { margin-top: 16px; }
+
   .sendmsg { text-align: center; font-size: 14px; color: var(--soft); margin-top: 6px; min-height: 20px; }
   .ranklist { display: grid; gap: 8px; max-width: 560px; margin: 0 auto; }
   .rk { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 14px; padding: 12px 16px; box-shadow: 0 2px 6px rgba(0,0,0,.05); }
@@ -155,6 +210,8 @@
   <div class="namebox">
     <div style="font-weight:700">탐험대원 이름을 적어 주세요</div>
     <input id="nameInput" maxlength="10" placeholder="예) 김과학" autocomplete="off">
+    <div style="font-weight:700">나의 캐릭터를 골라요</div>
+    <div class="avpick" id="avPick"></div>
     <button class="big" id="startBtn">출발! 🚀</button>
   </div>
 </section>
@@ -166,7 +223,15 @@
     <button class="iconbtn" id="soundBtn1">🔇 소리 꺼짐</button>
   </div>
   <div class="hello" id="helloText"></div>
-  <div class="hint">단원을 골라 문제를 풀어요. 4개 단원을 모두 깨면 <b>최종 보스</b>가 열려요!</div>
+  <div class="lvbox">
+    <div class="lvav" id="lvAv">🧑‍🔬</div>
+    <div style="flex:1">
+      <div class="lvname" id="lvName">Lv.1 견습 탐험가</div>
+      <div class="expbar"><div id="expBar"></div></div>
+      <div class="lvnext" id="lvNext"></div>
+    </div>
+  </div>
+  <div class="hint">단원 몬스터를 골라 물리쳐요. <b>빨리 맞힐수록 점수가 더 커요!</b> 4개 단원을 모두 깨면 <b>최종 보스</b>가 열려요.</div>
   <div class="grid" id="stageGrid"></div>
   <button class="big" id="rankBtn" style="display:none;margin-top:18px;background:#f5a300;box-shadow:0 4px 0 #c27f00">🏆 우리 반 순위 보기</button>
   <div class="sendmsg" id="sendMsg"></div>
@@ -183,11 +248,24 @@
     <div class="chip" id="qCount">1 / 10</div>
     <div class="chip" id="qScore">⭐ 0</div>
   </div>
-  <div class="progress"><div id="progBar"></div></div>
-  <div class="bosshp" id="bossHp">
-    <div class="face" id="bossFace">👾</div>
-    <div style="font-weight:800;margin-top:4px">에너지 낭비 대마왕</div>
-    <div class="bar"><div id="bossBar" style="width:100%"></div></div>
+  <div class="arena" id="arena">
+    <div class="fighter">
+      <div class="av" id="meAv">🧑‍🔬</div>
+      <div class="fname" id="meName"></div>
+    </div>
+    <div class="vs">VS</div>
+    <div class="fighter">
+      <div class="av mon" id="monAv">👾</div>
+      <div class="fname" id="monName"></div>
+      <div class="hpbar"><div id="monHp"></div></div>
+    </div>
+    <div class="dmg" id="dmg"></div>
+  </div>
+  <div class="timer" id="timer"><div class="tbar" id="timerBar"></div><span id="timerTxt"></span></div>
+  <div class="items" id="items">
+    <button class="item" id="itHalf">🔍 반반<small>오답 2개 지우기</small></button>
+    <button class="item" id="itFreeze">⏸️ 시간 멈춤<small>스피드 보너스 지키기</small></button>
+    <button class="item" id="itDouble">✖️2 더블<small>이 문제 점수 2배</small></button>
   </div>
   <div class="qcard">
     <span class="qtag" id="qTag">문제</span>
@@ -207,6 +285,7 @@
   <div class="rbox">
     <div class="rrow"><span>한 번에 맞힌 문제</span><b id="rFirst">0 / 0</b></div>
     <div class="rrow"><span>이번 점수</span><b id="rPoints">0점</b></div>
+    <div class="rrow"><span>⚡ 스피드 보너스</span><b id="rSpeed">0점</b></div>
     <div class="rrow"><span>최고 연속 정답</span><b id="rCombo">0개</b></div>
     <div id="rMissed"></div>
   </div>
@@ -245,6 +324,12 @@
 </section>
 
 <div class="combo" id="combo"></div>
+<div class="lvup" id="lvUp"><div>
+  <div style="font-size:70px" id="lvUpAv">🧑‍🔬</div>
+  <div style="font-size:28px;font-weight:900;color:#5468ff">레벨 업! 🎉</div>
+  <div style="font-size:20px;font-weight:800;margin-top:6px" id="lvUpName"></div>
+  <button class="big" onclick="document.getElementById('lvUp').classList.remove('on')">좋아요!</button>
+</div></div>
 
 <script>
 /* =========================================================
@@ -296,6 +381,37 @@ const UNITS = [
       a:2, exp:'염전은 바닷물을 햇빛과 바람으로 <b>증발</b>시켜 소금을 얻어요. 실험실에서 소금물을 가열하는 것과 같은 원리예요.' },
     { type:'ox', q:'설탕과 모래가 섞인 혼합물도 물에 녹이고 거른 뒤 증발시키면 분리할 수 있다.',
       a:0, exp:'맞아요! 설탕도 소금처럼 물에 녹고 모래는 녹지 않으니까 같은 방법(녹이기 → 거르기 → 증발)으로 분리할 수 있어요.' },
+    { type:'mc', q:'플라스틱 구슬과 쇠구슬이 섞여 있어요. 쇠구슬만 빠르게 골라내는 방법은?',
+      c:['체로 거른다','자석을 가까이 댄다','물에 녹인다','거름종이로 거른다'],
+      a:1, exp:'쇠구슬은 <b>자석에 붙고</b> 플라스틱 구슬은 붙지 않아요.' },
+    { type:'mc', q:'모래와 자갈이 섞여 있어요. 알맞은 분리 도구는?',
+      img:'<div class="pic">🪨⏳</div>',
+      c:['자석','거름종이','체','증발 접시'],
+      a:2, exp:'모래와 자갈은 <b>알갱이 크기</b>가 달라서 <b>체</b>로 거르면 작은 모래만 빠져나가요.' },
+    { type:'mc', q:'콩, 팥, 좁쌀 혼합물을 <b>콩보다 작고 팥보다 큰 눈</b>의 체로 걸렀어요. 체 위에 남는 것은?',
+      c:['콩','팥','좁쌀','모두 빠져나간다'],
+      a:0, exp:'체의 눈보다 큰 <b>콩</b>만 체 위에 남고, 팥과 좁쌀은 빠져나가요.' },
+    { type:'mc', q:'거름 장치를 꾸밀 때 필요 <u>없는</u> 것은?',
+      c:['거름종이','깔때기','깔때기대와 비커','자석'],
+      a:3, exp:'거름 장치는 <b>거름종이, 깔때기, 깔때기대, 비커</b>로 꾸며요. 자석은 철을 분리할 때 써요.' },
+    { type:'mc', q:'접은 거름종이를 깔때기에 넣고 물을 조금 묻히는 까닭은?',
+      c:['거름종이를 깔때기에 잘 붙게 하려고','거름종이를 깨끗하게 씻으려고','소금을 미리 녹이려고','거름종이를 무겁게 하려고'],
+      a:0, exp:'물을 묻히면 거름종이가 <b>깔때기 안쪽에 잘 달라붙어서</b> 들뜨지 않아요.' },
+    { type:'mc', q:'소금물과 모래를 거름 장치로 거른 뒤, <b>비커에 모인 액체</b>는?',
+      c:['맑은 소금물','모래가 섞인 물','기름','아무것도 모이지 않는다'],
+      a:0, exp:'모래는 거름종이에 걸리고, 소금이 녹아 있는 <b>소금물</b>만 빠져나와 비커에 모여요.' },
+    { type:'mc', q:'소금물을 증발 접시에 넣고 가열할 때 <b>안전하지 않은</b> 행동은?',
+      c:['보안경을 쓴다','실험복을 입는다','가열이 끝난 뜨거운 증발 접시를 맨손으로 옮긴다','소금이 튀면 불을 줄인다'],
+      a:2, exp:'가열한 증발 접시는 매우 뜨거워요. <b>맨손으로 만지면 안 되고</b>, 충분히 식힌 뒤 집게로 옮겨요.' },
+    { type:'mc', q:'소금물을 가열하면 물이 다 날아간 뒤 증발 접시에 무엇이 남을까요?',
+      c:['아무것도 남지 않는다','하얀 소금 알갱이','모래','검은 가루'],
+      a:1, exp:'물은 증발해서 날아가고 물에 녹아 있던 <b>하얀 소금 알갱이</b>가 남아요.' },
+    { type:'mc', q:'플라스틱 조각과 모래가 섞여 있어요. 물에 넣으면 어떻게 될까요?',
+      img:'<div class="pic">🧩🏖️💧</div>',
+      c:['둘 다 물에 뜬다','플라스틱은 물에 뜨고 모래는 가라앉는다','둘 다 물에 녹는다','모래가 뜨고 플라스틱이 가라앉는다'],
+      a:1, exp:'가벼운 <b>플라스틱 조각은 물에 뜨고</b>, 모래는 가라앉아요. 이렇게 <b>뜨고 가라앉는 성질</b>로도 분리할 수 있어요.' },
+    { type:'ox', q:'혼합물을 분리하면 우리에게 필요한 물질을 얻을 수 있어 생활에 쓸모가 있다.',
+      a:0, exp:'맞아요! 바닷물에서 소금을 얻고, 재활용품에서 철을 골라내는 것처럼 <b>분리하면 쓸모 있는 물질</b>을 얻을 수 있어요.' },
   ]
 },
 {
@@ -341,6 +457,38 @@ const UNITS = [
     { type:'mc', q:'우리나라 <b>겨울</b> 날씨에 영향을 주는 공기 덩어리의 성질은?',
       c:['따뜻하고 습하다','따뜻하고 건조하다','차갑고 건조하다','차갑고 습하다'],
       a:2, exp:'겨울에는 <b>북서쪽 대륙</b>에서 온 차갑고 건조한 공기 덩어리의 영향을 받아 춥고 건조해요.' },
+    { type:'mc', q:'<b>습도</b>를 잴 때 쓰는 도구는?',
+      c:['건습구 습도계','풍향계','우량계','적외선 온도계'],
+      a:0, exp:'<b>건습구 습도계</b>는 온도계 두 개(건구·습구)로 습도를 알아내요.' },
+    { type:'mc', q:'건습구 습도계에서 <b>습구 온도계</b>는 어떻게 만들까요?',
+      c:['액체샘을 젖은 헝겊으로 감싼다','액체샘을 얼음에 넣는다','액체샘을 햇빛에 둔다','아무것도 하지 않는다'],
+      a:0, exp:'습구 온도계는 액체샘을 <b>젖은 헝겊</b>으로 감싸요. 헝겊의 물이 증발하면서 온도가 내려가요.' },
+    { type:'mc', q:'겨울철 교실의 <b>습도가 너무 낮을 때</b> 할 수 있는 일은?',
+      c:['제습기를 켠다','가습기를 켜거나 젖은 수건을 넌다','난방기를 더 세게 켠다','창문을 꼭 닫고 아무것도 하지 않는다'],
+      a:1, exp:'습도가 낮으면 <b>가습기</b>를 켜거나 <b>젖은 수건</b>을 널어 공기 중 수증기를 늘려요.' },
+    { type:'mc', q:'습도가 높은 장마철에 쓰면 좋은 기구는?',
+      c:['가습기','제습기','전기난로','분무기'],
+      a:1, exp:'<b>제습기</b>는 공기 중의 수증기를 줄여서 습도를 낮춰 줘요.' },
+    { type:'mc', q:'차가운 음료수 컵 바깥에 물방울이 맺혔어요. 이와 같은 원리로 생기는 것은?',
+      img:'<div class="pic">🥤💧</div>',
+      c:['이슬','바람','무지개','황사'],
+      a:0, exp:'공기 중 수증기가 차가운 컵 표면에서 물방울이 되는 것(응결)은 <b>이슬</b>이 생기는 원리와 같아요.' },
+    { type:'mc', q:'이슬, 안개, 구름의 <b>공통점</b>은?',
+      c:['모두 땅 위에서만 생긴다','모두 공기 중 수증기가 응결해서 생긴다','모두 얼음으로만 이루어진다','모두 낮에만 생긴다'],
+      a:1, exp:'셋 다 공기 중의 <b>수증기가 응결</b>해서 생긴 물방울이에요. 생기는 위치만 달라요.' },
+    { type:'mc', q:'따뜻한 물을 넣은 집기병 위에 얼음 접시를 올렸더니 병 안이 뿌옇게 흐려졌어요. 이것은 자연의 무엇과 비슷할까요?',
+      c:['안개','바람','번개','무지개'],
+      a:0, exp:'병 안 수증기가 차가워져 작은 물방울로 떠 있는 모습은 <b>안개</b>와 비슷해요.' },
+    { type:'mc', q:'<b>고기압</b>이란?',
+      c:['주위보다 기압이 높은 곳','주위보다 기압이 낮은 곳','비가 많이 오는 곳','산 위에 있는 곳'],
+      a:0, exp:'주위보다 기압이 높은 곳이 <b>고기압</b>, 낮은 곳이 <b>저기압</b>이에요.' },
+    { type:'mc', q:'맑은 날 <b>밤</b>에 바닷가에서는 바람이 어떻게 불까요?',
+      img:'<div class="pic">🌙🏖️🌊</div>',
+      c:['바다에서 육지로 분다','육지에서 바다로 분다','바람이 불지 않는다','아래에서 위로만 분다'],
+      a:1, exp:'밤에는 육지가 바다보다 빨리 식어 육지 위가 고기압이 돼요. 그래서 <b>육지 → 바다</b>로 바람(육풍)이 불어요.' },
+    { type:'mc', q:'넓은 <b>바다 위</b>에 오래 머문 공기 덩어리는 어떤 성질을 띨까요?',
+      c:['건조해진다','습해진다','무게가 없어진다','아무 성질도 없다'],
+      a:1, exp:'공기 덩어리는 머문 곳의 성질을 닮아요. 바다 위에서는 <b>습해지고</b>, 대륙 위에서는 건조해져요.' },
   ]
 },
 {
@@ -383,6 +531,37 @@ const UNITS = [
     { type:'mc', q:'다음 중 <b>단열</b>을 이용한 예가 <u>아닌</u> 것은?',
       c:['보온병','이중창','오리털 패딩','구리로 만든 냄비 바닥'],
       a:3, exp:'냄비 바닥을 구리로 만드는 것은 열이 <b>잘 이동하게</b> 하려는 거예요. 보온병, 이중창, 패딩은 열이 빠져나가지 않게 막는 단열의 예예요.' },
+    { type:'mc', q:'사람의 <b>체온</b>을 잴 때 쓰기 좋은 것은?',
+      c:['알코올 온도계','귀 체온계','막대자','나침반'],
+      a:1, exp:'<b>귀 체온계</b>는 귓속에 넣고 버튼을 눌러 체온을 재요.' },
+    { type:'mc', q:'알코올 온도계의 눈금을 읽을 때 눈높이는?',
+      img:'<div class="pic">🌡️👀</div>',
+      c:['온도계 맨 위','액체 기둥 끝과 같은 높이','온도계 맨 아래','아무 곳이나 괜찮다'],
+      a:1, exp:'<b>액체 기둥의 끝과 눈높이를 맞추고</b> 가장 가까운 눈금을 읽어요.' },
+    { type:'mc', q:'25 ℃는 어떻게 읽을까요?',
+      c:['이십오 미터','섭씨 이십오 도','이십오 킬로그램','이십오 퍼센트'],
+      a:1, exp:'℃는 <b>섭씨도</b>라고 읽어요. 25 ℃ = <b>섭씨 이십오 도</b>.' },
+    { type:'mc', q:'열 변색 붙임딱지를 붙인 구리판의 <b>한쪽 끝</b>을 가열했어요. 색깔은 어떻게 변할까요?',
+      c:['구리판 전체가 한꺼번에 변한다','가열한 곳에서 가까운 곳부터 차례로 멀리 변한다','가장 먼 곳부터 변한다','색이 변하지 않는다'],
+      a:1, exp:'열은 고체를 따라 <b>가열한 곳에서 가까운 곳부터 먼 곳으로</b> 차례로 이동해요(전도).' },
+    { type:'ox', q:'고체에서 열은 물체가 끊어져 있는 곳을 건너뛰어 이동할 수 없다.',
+      a:0, exp:'맞아요! 전도는 <b>고체 물질을 따라</b> 이동해요. 끊어진 부분이 있으면 연결된 곳을 따라 돌아서 이동해요.' },
+    { type:'mc', q:'뜨거운 국에 쇠숟가락과 나무 숟가락을 함께 넣었어요. 손잡이가 먼저 뜨거워지는 것은?',
+      c:['쇠숟가락','나무 숟가락','둘이 똑같다','둘 다 뜨거워지지 않는다'],
+      a:0, exp:'금속인 <b>쇠숟가락</b>은 열이 빠르게 이동해서 손잡이까지 금방 뜨거워져요.' },
+    { type:'mc', q:'물이 든 비커 바닥에 색소를 넣고 아래쪽을 가열했어요. 색소는 어떻게 움직일까요?',
+      img:'<div class="pic">🧪🔥</div>',
+      c:['바닥에 가만히 있는다','위로 올라갔다가 옆으로 퍼지며 내려온다','바로 비커 밖으로 나간다','아래로만 가라앉는다'],
+      a:1, exp:'데워진 물이 <b>위로 올라가고</b>, 위의 차가운 물이 내려오면서 색소가 빙글빙글 퍼져요. 이것이 <b>대류</b>예요.' },
+    { type:'mc', q:'에어컨을 방의 <b>높은 곳</b>에 다는 까닭은?',
+      c:['차가운 공기가 아래로 내려오며 방 전체가 시원해지니까','손이 닿지 않게 하려고','따뜻한 공기가 아래로 내려오니까','소리를 줄이려고'],
+      a:0, exp:'에어컨에서 나온 <b>차가운 공기는 아래로 내려오고</b> 따뜻한 공기는 올라가요. 그래서 높은 곳에 달면 방 전체가 시원해져요.' },
+    { type:'mc', q:'겨울에 창문에 뽁뽁이(에어캡)를 붙이는 까닭은?',
+      c:['창문을 예쁘게 꾸미려고','실내의 열이 밖으로 빠져나가는 것을 줄이려고','햇빛을 막으려고','창문을 무겁게 하려고'],
+      a:1, exp:'뽁뽁이 속 공기층이 열의 이동을 줄여 줘요. 이것이 <b>단열</b>이에요.' },
+    { type:'mc', q:'아이스박스를 만들기에 가장 알맞은 재료는?',
+      c:['구리','철','알루미늄','스타이로폼'],
+      a:3, exp:'<b>스타이로폼</b>은 속에 공기가 많아 열이 잘 이동하지 않아서 단열이 잘돼요. 금속은 열이 빠르게 이동해요.' },
   ]
 },
 {
@@ -430,10 +609,58 @@ const UNITS = [
       img:'<div class="pic">🐻💤❄️</div>',
       c:['잠이 많아서','먹이가 부족한 겨울에 에너지를 적게 쓰려고','추위를 좋아해서','몸집을 키우려고'],
       a:1, exp:'먹이를 구하기 어려운 겨울에 겨울잠을 자며 <b>에너지를 아껴요</b>. 겨울눈, 낙엽처럼 생물도 에너지를 효율적으로 이용해요.' },
+    { type:'mc', q:'해나 전등처럼 주위를 밝게 비춰 주는 에너지는?',
+      c:['빛에너지','위치 에너지','화학 에너지','운동 에너지'],
+      a:0, exp:'주위를 밝게 비춰 주는 에너지는 <b>빛에너지</b>예요.' },
+    { type:'mc', q:'<b>전기난로</b>에서 일어나는 에너지 전환은?',
+      img:'<div class="pic">🔌➡️🔥</div>',
+      c:['전기 에너지 → 열에너지','열에너지 → 전기 에너지','빛에너지 → 화학 에너지','운동 에너지 → 위치 에너지'],
+      a:0, exp:'전기난로는 <b>전기 에너지</b>를 <b>열에너지</b>로 바꿔 방을 따뜻하게 해요.' },
+    { type:'mc', q:'식물이 햇빛을 받아 양분을 만들 때 일어나는 에너지 전환은?',
+      c:['빛에너지 → 화학 에너지','화학 에너지 → 빛에너지','전기 에너지 → 열에너지','운동 에너지 → 전기 에너지'],
+      a:0, exp:'식물은 <b>빛에너지</b>를 이용해 양분, 즉 <b>화학 에너지</b>를 만들어요.' },
+    { type:'mc', q:'우리가 운동장을 달릴 때 일어나는 에너지 전환은?',
+      img:'<div class="pic">🍙➡️🏃</div>',
+      c:['음식의 화학 에너지 → 운동 에너지','빛에너지 → 위치 에너지','전기 에너지 → 빛에너지','운동 에너지 → 화학 에너지'],
+      a:0, exp:'먹은 음식의 <b>화학 에너지</b>가 몸을 움직이는 <b>운동 에너지</b>로 바뀌어요.' },
+    { type:'mc', q:'댐의 <b>수력 발전</b>은 높은 곳에 있는 물의 어떤 에너지를 이용할까요?',
+      c:['빛에너지','위치 에너지','화학 에너지','소리 에너지'],
+      a:1, exp:'높은 곳의 물이 가진 <b>위치 에너지</b>가 떨어지며 운동 에너지가 되고, 발전기를 돌려 <b>전기 에너지</b>가 돼요.' },
+    { type:'mc', q:'<b>풍력 발전</b>은 무엇을 이용해 전기를 만들까요?',
+      img:'<div class="pic">🌬️💨</div>',
+      c:['바람의 운동 에너지','석탄의 화학 에너지','햇빛의 빛에너지','땅속의 열에너지'],
+      a:0, exp:'풍력 발전은 <b>바람의 운동 에너지</b>로 날개를 돌려 전기를 만들어요.' },
+    { type:'mc', q:'우리가 쓰는 에너지는 대부분 처음에 어디에서 왔을까요?',
+      c:['달','태양','바다','전봇대'],
+      a:1, exp:'식물의 양분, 화석 연료, 바람 모두 따라가 보면 <b>태양</b>의 에너지에서 시작돼요.' },
+    { type:'mc', q:'에너지 소비 효율 등급 표시에서 에너지를 <b>가장 적게</b> 쓰는 제품은?',
+      c:['1등급','3등급','5등급','등급과 관계없다'],
+      a:0, exp:'<b>1등급</b>에 가까울수록 같은 일을 할 때 에너지를 적게 써요.' },
+    { type:'mc', q:'나무가 가을에 잎을 떨어뜨리는 까닭으로 알맞은 것은?',
+      img:'<div class="pic">🍂🌳</div>',
+      c:['예뻐 보이려고','추운 겨울에 물과 에너지를 아끼려고','잎이 너무 무거워서','다른 나무에게 주려고'],
+      a:1, exp:'겨울에는 물을 얻기 어렵고 햇빛도 약해요. 잎을 떨어뜨려 <b>물과 에너지를 아끼며</b> 겨울을 나요.' },
+    { type:'ox', q:'캔이나 페트병을 재활용하면 자원과 에너지를 아낄 수 있다.',
+      a:0, exp:'맞아요! 새로 만드는 것보다 <b>재활용</b>하면 자원도 아끼고 만드는 데 드는 에너지도 줄어요.' },
   ]
 }
 ];
-const BOSS = { id:'boss', num:'최종', name:'보스전', emoji:'👾', color:'', solid:'#5a3d8a', perUnit: 3 };
+const BOSS = { id:'boss', num:'최종', name:'보스전', emoji:'👾', color:'linear-gradient(135deg,#2b2d42,#5a3d8a)', solid:'#5a3d8a', perUnit: 3 };
+const STAGE_N = 12;   // 한 판에 나오는 문제 수 (단원 문제 은행에서 무작위)
+// 단원마다 물리칠 몬스터
+const MONSTERS = {
+  mix:     { e:'🦠', n:'뒤죽박죽 슬라임' },
+  weather: { e:'⛈️', n:'먹구름 대장' },
+  heat:    { e:'🥶', n:'꽁꽁 얼음 괴물' },
+  energy:  { e:'👹', n:'전기 먹보 도깨비' },
+  boss:    { e:'👾', n:'에너지 낭비 대마왕' },
+};
+const AVATARS = ['🧑‍🔬','🦊','🐱','🐶','🐼','🐯','🐰','🤖'];
+// 레벨: 모든 단원 최고 점수 합계 기준
+const LEVELS = [[0,'견습 탐험가'],[1500,'초보 과학자'],[3500,'꼬마 연구원'],[6000,'실험 달인'],[8500,'과학 박사'],[11000,'전설의 과학자']];
+function levelOf(p) { let i = 0; LEVELS.forEach((l, k) => { if (p >= l[0]) i = k; }); return i; }
+// 제한 시간(초): 이 시간 안에 맞히면 남은 시간만큼 스피드 보너스 (최대 50점). 시간이 지나도 계속 풀 수 있어요.
+function timeLimit(q) { return q.type === 'ox' ? 15 : (q.img && q.img.includes('<table') ? 40 : 25); }
 
 /* ========================================================= */
 const STORE = 'sci52-explorer-v1';
@@ -494,7 +721,7 @@ if (ROOM_RE.test(params.get('c') || '') && params.get('c') !== S.room) { S.room 
 const topic = () => `sci52-${S.room}`;
 function myStars() { return [...UNITS, BOSS].reduce((t, u) => t + (S.best[u.id] ? S.best[u.id].stars : 0), 0); }
 function myCleared() { return [...UNITS, BOSS].filter(u => S.best[u.id]).length; }
-function myEntry() { return { v:1, id:S.id, n:S.name, p:totalPoints(), s:myStars(), u:myCleared() }; }
+function myEntry() { return { v:2, id:S.id, n:S.name, a:S.avatar || AVATARS[0], l:levelOf(totalPoints()) + 1, p:totalPoints(), s:myStars(), u:myCleared() }; }
 async function sendScore() {
   if (!ROOM_RE.test(S.room || '') || !S.name) return;
   const body = JSON.stringify(myEntry());
@@ -517,6 +744,7 @@ function parseEntries(lines) {
     let e; try { e = JSON.parse(ev.message); } catch (x) { return; }
     if (!e || !e.id || typeof e.n !== 'string') return;
     e.n = e.n.slice(0, 10); e.p = +e.p || 0; e.s = +e.s || 0; e.u = +e.u || 0; e.t = ev.time || 0;
+    e.a = AVATARS.includes(e.a) ? e.a : '🙂'; e.l = +e.l || 1;
     if (!by[e.id] || by[e.id].t <= e.t) by[e.id] = e;
   });
   return Object.values(by).sort((a, b) => b.p - a.p || b.s - a.s || a.t - b.t);
@@ -539,7 +767,8 @@ async function openRank() {
     const rows = list.map((e, i) => ({ e, i })).filter(r => r.i < 10 || r.e.id === S.id);
     $('rankList').innerHTML = rows.map(({ e, i }) => `<div class="rk${e.id === S.id ? ' me' : ''}">
       <div class="pos">${medal[i] || (i + 1)}</div>
-      <div class="nm">${esc(e.n)}${e.id === S.id ? ' (나)' : ''}<div class="st">★ ${e.s}개 · ${e.u}/5 스테이지</div></div>
+      <div style="font-size:30px">${e.a}</div>
+      <div class="nm">${esc(e.n)}${e.id === S.id ? ' (나)' : ''}<div class="st">Lv.${e.l} · ★ ${e.s}개 · ${e.u}/5 스테이지</div></div>
       <div class="pt">${e.p}점</div></div>`).join('');
   } catch (e) {
     $('rankHint').textContent = '순위를 불러오지 못했어요. 와이파이를 확인하고 🔄을 눌러 주세요.';
@@ -553,6 +782,12 @@ $('rankRefreshBtn').onclick = () => { lastRankFetch = 0; openRank(); };
 
 /* ---- 시작 ---- */
 $('nameInput').value = S.name || '';
+function drawAvPick() {
+  if (!AVATARS.includes(S.avatar)) S.avatar = AVATARS[0];
+  $('avPick').innerHTML = AVATARS.map(a => `<button class="${a === S.avatar ? 'on' : ''}" data-a="${a}">${a}</button>`).join('');
+  $('avPick').querySelectorAll('button').forEach(b => b.onclick = () => { S.avatar = b.dataset.a; drawAvPick(); beep([700]); });
+}
+drawAvPick();
 $('startBtn').onclick = () => {
   const n = $('nameInput').value.trim();
   if (!n) { $('nameInput').focus(); $('nameInput').style.borderColor = '#e0453a'; return; }
@@ -566,6 +801,11 @@ function starStr(n) { return '★'.repeat(n) + '☆'.repeat(3 - n); }
 function renderMap() {
   $('helloText').textContent = `${S.name} 대원, 반가워요! 👋`;
   $('mapScore').textContent = `⭐ ${totalPoints()}점`;
+  const tp = totalPoints(), li = levelOf(tp), nx = LEVELS[li + 1];
+  $('lvAv').textContent = S.avatar || AVATARS[0];
+  $('lvName').textContent = `Lv.${li + 1} ${LEVELS[li][1]}`;
+  $('expBar').style.width = nx ? ((tp - LEVELS[li][0]) / (nx[0] - LEVELS[li][0]) * 100) + '%' : '100%';
+  $('lvNext').textContent = nx ? `다음 레벨 '${nx[1]}'까지 ${nx[0] - tp}점` : '최고 레벨이에요! 👑';
   $('rankBtn').style.display = ROOM_RE.test(S.room || '') ? 'block' : 'none';
   const g = $('stageGrid'); g.innerHTML = '';
   UNITS.forEach(u => {
@@ -573,8 +813,8 @@ function renderMap() {
     const el = document.createElement('button');
     el.className = 'stage'; el.style.background = u.color;
     el.innerHTML = `<div class="stars">${b ? starStr(b.stars) : '☆☆☆'}</div>
-      <div class="emoji">${u.emoji}</div><div class="num">${u.num} · ${u.qs.length}문제</div>
-      <div class="name">${u.name}</div><div class="best">${b ? `최고 ${b.points}점` : '아직 도전 전'}</div>`;
+      <div class="emoji">${u.emoji} <span style="font-size:30px">vs ${MONSTERS[u.id].e}</span></div><div class="num">${u.num} · ${STAGE_N}문제 (문제 은행 ${u.qs.length}개)</div>
+      <div class="name">${u.name}</div><div class="best">${b ? `최고 ${b.points}점` : `${MONSTERS[u.id].n}을 물리쳐라!`}</div>`;
     el.onclick = () => startRun(u);
     g.appendChild(el);
   });
@@ -594,16 +834,19 @@ function renderMap() {
 }
 $('soundBtn1').onclick = toggleSound;
 $('resetBtn').onclick = () => {
-  if (confirm('모든 기록(별, 점수, 이름)을 지우고 처음부터 할까요?')) { S = fresh(S.room); save(); $('nameInput').value = ''; show('start'); }
+  if (confirm('모든 기록(별, 점수, 이름)을 지우고 처음부터 할까요?')) { S = fresh(S.room); save(); $('nameInput').value = ''; drawAvPick(); show('start'); }
 };
 $('certBtn').onclick = () => {
   if (!unitsCleared()) { alert('4개 단원을 모두 끝내면 인증서를 받을 수 있어요! 💪'); return; }
   renderCert(); show('cert');
 };
 
-/* ---- 퀴즈 진행 ----
-   틀린 문제는 해설을 보고, 그 단원 맨 뒤에 다시 나와요.
-   모두 맞혀야 단원이 끝나요. (한 번에 맞힘 100점 + 연속 보너스, 다시 맞힘 30점) */
+/* ---- 퀴즈 진행 (몬스터 전투) ----
+   - 단원 문제 은행에서 STAGE_N개를 무작위로 뽑아요. 다시 하면 다른 문제가 섞여 나와요.
+   - 한 번에 맞히면 100점 + 스피드 보너스(남은 시간만큼 최대 50점) + 연속 보너스(3연속 20, 5연속 40).
+   - 시간이 다 지나도 틀린 게 아니에요. 보너스만 없어지고 천천히 풀면 돼요.
+   - 틀린 문제는 해설을 보고 맨 뒤에 다시 나와요(다시 맞히면 30점, 시간 제한 없음).
+   - 아이템은 한 판에 하나씩: 반반(오답 2개 지우기), 시간 멈춤, 더블(이 문제 점수 2배). */
 function startRun(unit) {
   let list;
   if (unit.id === 'boss') {
@@ -611,23 +854,43 @@ function startRun(unit) {
     UNITS.forEach(u => shuffle(u.qs).slice(0, BOSS.perUnit).forEach(q => list.push({ ...q, unit: u })));
     list = shuffle(list);
   } else {
-    list = shuffle(unit.qs).map(q => ({ ...q, unit }));
+    list = shuffle(unit.qs).slice(0, STAGE_N).map(q => ({ ...q, unit }));
   }
   run = { unit, queue: list.map(q => ({ q, retry: false })), total: list.length, cleared: 0,
-          firstOk: 0, points: 0, combo: 0, maxCombo: 0, missed: [], answered: false };
-  const isBoss = unit.id === 'boss';
-  $('bossHp').style.display = isBoss ? 'block' : 'none';
-  $('bossBar').style.width = '100%';
-  $('progBar').style.background = isBoss ? 'linear-gradient(90deg,#ff5f6d,#ffc371)' : unit.solid;
+          firstOk: 0, points: 0, speed: 0, combo: 0, maxCombo: 0, missed: [], answered: false,
+          items: { half: 1, freeze: 1, double: 1 }, doubleOn: false, frozen: false };
+  const mon = MONSTERS[unit.id];
+  $('arena').style.background = unit.color;
+  $('meAv').textContent = S.avatar || AVATARS[0];
+  $('meName').textContent = S.name;
+  $('monAv').textContent = mon.e; $('monAv').className = 'av mon';
+  $('monName').textContent = mon.n;
+  $('monHp').style.width = '100%';
   show('quiz'); renderQ();
 }
 
+let timerId = null, tStart = 0, tLimit = 0, tFrozenLeft = null;
+function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+function timeLeft() {
+  if (tFrozenLeft !== null) return tFrozenLeft;
+  return Math.max(0, tLimit - (performance.now() - tStart) / 1000);
+}
+function drawTimer() {
+  const left = timeLeft(), r = left / tLimit, bar = $('timerBar');
+  bar.style.width = (r * 100) + '%';
+  bar.className = 'tbar' + (tFrozenLeft !== null ? ' frozen' : r < .25 ? ' low' : r < .55 ? ' mid' : '');
+  $('timerTxt').textContent = tFrozenLeft !== null ? `⏸️ 시간 멈춤! 스피드 보너스 +${speedBonus()} 지키는 중`
+    : left > 0 ? `⚡ 스피드 보너스 +${speedBonus()} · ${Math.ceil(left)}초`
+    : '⏰ 보너스 시간 끝! 천천히 풀어도 괜찮아요';
+  if (left <= 0) stopTimer();
+}
+function speedBonus() { return Math.ceil(50 * timeLeft() / tLimit); }
+
 function renderQ() {
   const item = run.queue[0], q = item.q, u = q.unit;
-  run.answered = false;
+  run.answered = false; run.doubleOn = false;
   $('qCount').textContent = `${run.cleared + 1} / ${run.total}`;
   $('qScore').textContent = `⭐ ${run.points}`;
-  $('progBar').style.width = (run.cleared / run.total * 100) + '%';
   const tag = $('qTag');
   tag.className = 'qtag' + (item.retry ? ' retry' : '');
   tag.style.background = u.solid;
@@ -648,28 +911,70 @@ function renderQ() {
   });
   $('feedback').className = 'feedback'; $('feedback').innerHTML = '';
   $('nextBtn').style.display = 'none';
+  // 타이머: 처음 나온 문제만 (다시 도전은 시간 제한 없음)
+  stopTimer(); tFrozenLeft = null;
+  if (item.retry) {
+    $('timer').style.display = 'none';
+  } else {
+    $('timer').style.display = 'block';
+    tLimit = timeLimit(q); tStart = performance.now();
+    drawTimer(); timerId = setInterval(drawTimer, 100);
+  }
+  drawItems();
+  window.scrollTo(0, 0);
 }
+
+function drawItems() {
+  const item = run.queue[0], q = item && item.q, locked = run.answered || !item || item.retry;
+  $('itHalf').disabled = locked || !run.items.half || q.type === 'ox';
+  $('itFreeze').disabled = locked || !run.items.freeze || timeLeft() <= 0;
+  $('itDouble').disabled = locked || !run.items.double;
+  $('itDouble').classList.toggle('active', run.doubleOn);
+  $('itFreeze').classList.toggle('active', tFrozenLeft !== null && !run.answered);
+}
+$('itHalf').onclick = () => {
+  run.items.half = 0;
+  shuffle([...document.querySelectorAll('.choice')].filter(b => !b.dataset.right)).slice(0, 2).forEach(b => b.classList.add('gone'));
+  beep([500, 700]); drawItems();
+};
+$('itFreeze').onclick = () => {
+  if (timeLeft() <= 0) return;
+  run.items.freeze = 0; tFrozenLeft = timeLeft(); stopTimer(); drawTimer();
+  beep([900, 600]); drawItems();
+};
+$('itDouble').onclick = () => {
+  run.items.double = 0; run.doubleOn = true;
+  popCombo('✖️2 더블 찬스!'); beep([600, 900]); drawItems();
+};
 
 function answer(btn, right) {
   if (run.answered) return;
   run.answered = true;
+  const bonusNow = speedBonus();
+  stopTimer();
   const item = run.queue.shift(), q = item.q;
   document.querySelectorAll('.choice').forEach(b => { b.disabled = true; if (b.dataset.right) b.classList.add('ok'); });
   const fb = $('feedback');
   if (right) {
     run.cleared++;
+    let gain, detail = '';
     if (!item.retry) {
       run.firstOk++; run.combo++; run.maxCombo = Math.max(run.maxCombo, run.combo);
-      const bonus = run.combo >= 3 ? 20 : 0;
-      run.points += 100 + bonus;
+      const comboB = run.combo >= 5 ? 40 : run.combo >= 3 ? 20 : 0;
+      gain = 100 + bonusNow + comboB;
+      detail = `기본 100` + (bonusNow ? ` + ⚡스피드 ${bonusNow}` : '') + (comboB ? ` + 🔥연속 ${comboB}` : '');
+      if (run.doubleOn) { gain *= 2; detail += ' → ✖️2'; }
+      run.speed += bonusNow * (run.doubleOn ? 2 : 1);
       if (run.combo >= 3) popCombo(`${run.combo}연속 정답! 🔥`);
     } else {
-      run.points += 30;
+      gain = 30; detail = '다시 도전 성공 30';
     }
+    run.points += gain;
     fb.className = 'feedback ok';
-    fb.innerHTML = `<span class="ft">${pick(['정답이에요! 🎉','멋져요! 👏','딩동댕! ✨','완벽해요! 💯'])}</span>${q.exp}`;
+    fb.innerHTML = `<span class="ft">${pick(['정답이에요! 🎉','멋져요! 👏','딩동댕! ✨','완벽해요! 💯'])} <span style="color:#1f9d55">+${gain}점</span></span>`
+      + `<div style="font-size:14px;color:#5b6280;margin-bottom:6px">${detail}</div>${q.exp}`;
     beep([660, 880]);
-    if (run.unit.id === 'boss') hitBoss();
+    hitMonster(gain);
   } else {
     btn.classList.add('no');
     run.combo = 0;
@@ -678,23 +983,37 @@ function answer(btn, right) {
     fb.className = 'feedback no';
     fb.innerHTML = `<span class="ft">아쉬워요! 초록색이 정답이에요 🙂</span>${q.exp}<div style="margin-top:6px;color:#a2620a;font-size:16px">이 문제는 뒤에서 한 번 더 나와요.</div>`;
     beep([300, 220], 0.15);
+    monsterAttack();
   }
-  $('progBar').style.width = (run.cleared / run.total * 100) + '%';
+  drawItems();
   $('qScore').textContent = `⭐ ${run.points}`;
-  $('nextBtn').textContent = run.queue.length ? '다음 문제 →' : '결과 보기 🏁';
+  $('nextBtn').textContent = run.queue.length ? '다음 문제 →' : `${MONSTERS[run.unit.id].n} 물리치기! 🏁`;
   $('nextBtn').style.display = 'block';
-  $('nextBtn').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  setTimeout(() => $('nextBtn').scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
 }
 $('nextBtn').onclick = () => { if (run.queue.length) renderQ(); else finishRun(); };
 $('backBtn').onclick = () => {
-  if (confirm('지도로 돌아갈까요? 지금 푼 이 단원 기록은 저장되지 않아요.')) { renderMap(); show('map'); }
+  if (confirm('지도로 돌아갈까요? 지금 푼 이 단원 기록은 저장되지 않아요.')) { stopTimer(); renderMap(); show('map'); }
 };
 function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
-function popCombo(t) { const c = $('combo'); c.textContent = t; c.classList.remove('show'); void c.offsetWidth; c.classList.add('show'); }
-function hitBoss() {
-  $('bossBar').style.width = Math.max(0, 100 - run.cleared / run.total * 100) + '%';
-  const f = $('bossFace'); f.classList.remove('hit'); void f.offsetWidth; f.classList.add('hit');
-  if (run.cleared === run.total) f.textContent = '😵';
+let comboT = null;
+function popCombo(t) { const c = $('combo'); c.textContent = t; c.classList.remove('show'); void c.offsetWidth; c.classList.add('show'); clearTimeout(comboT); comboT = setTimeout(() => c.classList.remove('show'), 1000); }
+function replay(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+function floatText(t, ouch) {
+  const d = $('dmg'); d.textContent = t; d.className = 'dmg' + (ouch ? ' ouch' : ''); void d.offsetWidth; d.classList.add('show');
+}
+function hitMonster(gain) {
+  replay($('meAv'), 'attack');
+  setTimeout(() => {
+    replay($('monAv'), 'hit');
+    floatText(`-${gain}`);
+    $('monHp').style.width = Math.max(0, 100 - run.cleared / run.total * 100) + '%';
+    if (run.cleared === run.total) { $('monAv').className = 'av mon dead'; }
+  }, 200);
+}
+function monsterAttack() {
+  replay($('monAv'), 'attack');
+  setTimeout(() => { replay($('meAv'), 'hit'); floatText('앗! 💥', true); }, 200);
 }
 
 /* ---- 결과 ---- */
@@ -702,12 +1021,20 @@ function finishRun() {
   const u = run.unit, rate = run.firstOk / run.total;
   const stars = rate >= 0.9 ? 3 : rate >= 0.7 ? 2 : 1;
   const prev = S.best[u.id];
+  const lvBefore = levelOf(totalPoints());
   S.best[u.id] = { stars: Math.max(stars, prev ? prev.stars : 0), points: Math.max(run.points, prev ? prev.points : 0) };
   save();
   sendScore();
   const isBoss = u.id === 'boss';
   $('rEmoji').textContent = isBoss ? '🏆' : u.emoji;
-  $('rTitle').textContent = isBoss ? '대마왕을 물리쳤어요!' : `${u.name} 완료!`;
+  $('rTitle').textContent = isBoss ? '대마왕을 물리쳤어요!' : `${MONSTERS[u.id].n}을 물리쳤어요!`;
+  $('rSpeed').textContent = `+${run.speed}점`;
+  const lvAfter = levelOf(totalPoints());
+  if (lvAfter > lvBefore) setTimeout(() => {
+    $('lvUpAv').textContent = S.avatar || AVATARS[0];
+    $('lvUpName').textContent = `Lv.${lvAfter + 1} ${LEVELS[lvAfter][1]}`;
+    $('lvUp').classList.add('on'); beep([523, 784, 1046, 1318], 0.12);
+  }, 1500);
   $('rFirst').textContent = `${run.firstOk} / ${run.total}`;
   $('rPoints').textContent = `${run.points}점` + (prev && run.points > prev.points ? ' (최고 기록!)' : '');
   $('rCombo').textContent = `${run.maxCombo}개`;
@@ -722,7 +1049,7 @@ function finishRun() {
   confetti(stars * 25);
   beep([523, 659, 784, 1046], 0.13);
   // 4단원을 처음 다 끝낸 순간 알려 주기
-  if (!isBoss && unitsCleared() && !S.bossNoticed) { S.bossNoticed = true; save(); setTimeout(() => alert('🎉 4개 단원을 모두 끝냈어요!\n지도에서 최종 보스전과 인증서가 열렸어요.'), 1600); }
+  if (!isBoss && unitsCleared() && !S.bossNoticed) { S.bossNoticed = true; save(); setTimeout(() => alert('🎉 4개 단원을 모두 끝냈어요!\n지도에서 최종 보스전과 인증서가 열렸어요.'), 2800); }
   if (isBoss) $('rMapBtn').textContent = '🏅 인증서 받으러 가기';
   else $('rMapBtn').textContent = '지도로 돌아가기';
   $('rMapBtn').onclick = () => { if (isBoss) { renderCert(); show('cert'); } else { renderMap(); show('map'); } };

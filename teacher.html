@@ -109,7 +109,7 @@
     if (!ev || ev.event !== 'message') return false;
     let e; try { e = JSON.parse(ev.message); } catch (x) { return false; }
     if (!e || !e.id || typeof e.n !== 'string') return false;
-    e.n = e.n.slice(0, 10); e.p = +e.p || 0; e.s = +e.s || 0; e.u = +e.u || 0; e.t = ev.time || 0;
+    e.n = e.n.slice(0, 10); e.a = typeof e.a === 'string' && e.a.length <= 8 ? e.a : '🙂'; e.l = +e.l || 1; e.p = +e.p || 0; e.s = +e.s || 0; e.u = +e.u || 0; e.t = ev.time || 0;
     if (entries[e.id] && entries[e.id].t > e.t) return false;
     entries[e.id] = e; return true;
   }
@@ -144,11 +144,11 @@
     const pod = i => {
       const e = list[i];
       if (!e) return `<div class="pod empty g${i + 1}"><div class="m">${medal[i]}</div><div class="n">?</div></div>`;
-      return `<div class="pod g${i + 1}" data-id="${e.id}"><div class="m">${medal[i]}</div><div class="n">${esc(e.n)}</div><div class="p">${e.p}점 · ★${e.s}</div></div>`;
+      return `<div class="pod g${i + 1}" data-id="${e.id}"><div class="m">${medal[i]}</div><div style="font-size:44px">${esc(e.a)}</div><div class="n">${esc(e.n)}</div><div class="p">${e.p}점 · Lv.${e.l}</div></div>`;
     };
     $('podium').innerHTML = pod(1) + pod(0) + pod(2);
     $('table').innerHTML = list.length ? list.slice(3).map((e, k) => `<div class="row${fresh.has(e.id) ? ' new' : ''}" data-id="${e.id}" title="눌러서 숨기기">
-        <div class="pos">${k + 4}</div><div class="nm">${esc(e.n)}<div class="st">★ ${e.s}개 · ${e.u}/5 스테이지</div></div><div class="pt">${e.p}점</div></div>`).join('')
+        <div class="pos">${k + 4}</div><div style="font-size:30px">${esc(e.a)}</div><div class="nm">${esc(e.n)}<div class="st">Lv.${e.l} · ★ ${e.s}개 · ${e.u}/5 스테이지</div></div><div class="pt">${e.p}점</div></div>`).join('')
       : '<div class="empty-msg">학생들이 QR로 들어와 이름을 적으면 여기에 나타나요 👀</div>';
     document.querySelectorAll('[data-id]').forEach(el => el.onclick = () => {
       const e = entries[el.dataset.id];
