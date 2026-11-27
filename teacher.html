@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>과학 탐험대 - 우리 반 순위판</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background: #1d2140; color: #fff; min-height: 100vh; }
+  button { font: inherit; cursor: pointer; border: none; }
+  .wrap { display: grid; grid-template-columns: 340px 1fr; gap: 24px; padding: 24px; max-width: 1400px; margin: 0 auto; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+  .side { background: #fff; color: #1f2440; border-radius: 20px; padding: 22px; text-align: center; align-self: start; position: sticky; top: 24px; }
+  .side h2 { font-size: 22px; margin-bottom: 4px; }
+  .side .sub { color: #5b6280; font-size: 15px; margin-bottom: 12px; }
+  #qr svg { width: 100%; max-width: 280px; height: auto; }
+  .link { font-size: 12px; color: #5b6280; word-break: break-all; margin: 8px 0 14px; }
+  .btn { display: block; width: 100%; padding: 11px; border-radius: 12px; background: #eef1ff; color: #1f2440; font-weight: 700; margin-top: 8px; font-size: 15px; }
+  .btn.warn { background: #ffe9e6; color: #b2342a; }
+  .note { font-size: 12.5px; color: #7a809c; margin-top: 14px; line-height: 1.5; text-align: left; word-break: keep-all; }
+  .main h1 { font-size: 40px; margin-bottom: 4px; }
+  .status { color: #aab1d6; margin-bottom: 18px; font-size: 17px; }
+  .status .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #999; margin-right: 6px; }
+  .status .dot.on { background: #3ddc84; box-shadow: 0 0 8px #3ddc84; }
+  .podium { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 14px; align-items: end; margin-bottom: 20px; }
+  .pod { border-radius: 20px 20px 10px 10px; text-align: center; padding: 18px 10px; min-height: 160px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .pod .m { font-size: 52px; line-height: 1; }
+  .pod .n { font-size: 28px; font-weight: 900; margin-top: 6px; word-break: keep-all; }
+  .pod .p { font-size: 22px; font-weight: 800; opacity: .95; }
+  .pod.g1 { background: linear-gradient(180deg,#ffd54a,#e6a600); color: #3a2a00; min-height: 210px; }
+  .pod.g2 { background: linear-gradient(180deg,#e3e7f3,#a9b1c9); color: #20263f; }
+  .pod.g3 { background: linear-gradient(180deg,#f2b27c,#c9783a); color: #3a1d05; }
+  .pod.empty { background: rgba(255,255,255,.06); color: #6b7199; }
+  .table { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+  .row { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.08); border-radius: 14px; padding: 12px 16px; transition: background .5s; cursor: pointer; }
+  .row.new { background: rgba(255,213,74,.35); }
+  .row .pos { width: 38px; font-size: 22px; font-weight: 900; color: #aab1d6; text-align: center; }
+  .row .nm { flex: 1; font-size: 21px; font-weight: 800; word-break: keep-all; }
+  .row .st { font-size: 14px; color: #ffd54a; font-weight: 600; }
+  .row .pt { font-size: 21px; font-weight: 900; }
+  .empty-msg { color: #aab1d6; font-size: 20px; text-align: center; padding: 40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="side">
+    <h2>🔬 과학 탐험대</h2>
+    <div class="sub">태블릿 카메라로 QR을 찍으세요</div>
+    <div id="qr"></div>
+    <div class="link" id="link"></div>
+    <button class="btn" id="copyBtn">🔗 학생용 주소 복사</button>
+    <button class="btn" id="hiddenBtn" style="display:none"></button>
+    <button class="btn warn" id="newBtn">🆕 새 순위판 시작 (다른 반·다른 날)</button>
+    <p class="note">
+      • 학생이 단원을 끝낼 때마다 순위가 자동으로 바뀌어요.<br>
+      • 이름을 누르면 순위판에서 숨겨요(장난 이름 등).<br>
+      • 이름과 점수는 무료 중계 서비스(ntfy.sh)를 거쳐 와요. 무작위 방 코드를 아는 사람만 볼 수 있고, 12시간 뒤 사라져요.<br>
+      • 이 화면을 닫았다 다시 열어도 같은 순위판이 이어져요.
+    </p>
+  </aside>
+  <main class="main">
+    <h1>🏆 우리 반 순위</h1>
+    <div class="status"><span class="dot" id="dot"></span><span id="statusText">연결 중…</span></div>
+    <div class="podium" id="podium"></div>
+    <div class="table" id="table"></div>
+  </main>
+</div>
+
+<script src="qr.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  const RELAY = params.get('relay') || 'https://ntfy.sh';   // 시험용으로만 바꿈
+  const KEY = 'sci52-teacher-v1';
+  const newCode = () => { let s = ''; const a = 'abcdefghijkmnpqrstuvwxyz23456789'; const r = crypto.getRandomValues(new Uint32Array(20)); r.forEach(n => s += a[n % a.length]); return s; };
+  let cfg = { code: '', hidden: [] };
+  try { cfg = { ...cfg, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) {}
+  if (!/^[a-z0-9]{16,40}$/.test(cfg.code)) cfg.code = newCode();
+  const saveCfg = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} };
+  saveCfg();
+
+  // 학생 게임 주소: 이 파일과 같은 폴더의 index.html (내 PC에서 열었으면 배포 주소 사용)
+  const BASE = location.protocol.startsWith('http') && !/^(localhost|127\.)/.test(location.hostname)
+    ? new URL('./', location.href).href
+    : (params.get('base') || 'https://khw03097-hash.github.io/science-5-2-game/');
+  const studentLink = () => `${BASE}?c=${cfg.code}` + (params.get('relay') ? `&relay=${encodeURIComponent(RELAY)}` : '');
+
+  function drawJoin() {
+    $('qr').innerHTML = QR.toSvg(QR.encode(studentLink()));
+    $('link').textContent = studentLink();
+    $('hiddenBtn').style.display = cfg.hidden.length ? 'block' : 'none';
+    $('hiddenBtn').textContent = `🙈 숨긴 이름 ${cfg.hidden.length}개 다시 보이기`;
+  }
+  $('copyBtn').onclick = async () => {
+    try { await navigator.clipboard.writeText(studentLink()); $('copyBtn').textContent = '✅ 복사했어요'; }
+    catch (e) { prompt('주소를 복사하세요', studentLink()); }
+    setTimeout(() => $('copyBtn').textContent = '🔗 학생용 주소 복사', 1500);
+  };
+  $('hiddenBtn').onclick = () => { cfg.hidden = []; saveCfg(); drawJoin(); render(); };
+  $('newBtn').onclick = () => {
+    if (!confirm('새 순위판을 시작할까요?\n지금 순위는 화면에서 사라지고 학생용 QR이 새로 바뀌어요.\n(학생들은 새 QR로 다시 들어와야 해요. 기존 별·점수는 태블릿에 남아 있어요.)')) return;
+    cfg = { code: newCode(), hidden: [] }; saveCfg(); entries = {}; drawJoin(); render(); connect();
+  };
+
+  /* ---- 점수 받기: 학생별 최신 점수만 남김 ---- */
+  let entries = {}, fresh = new Set();
+  function take(ev) {
+    if (!ev || ev.event !== 'message') return false;
+    let e; try { e = JSON.parse(ev.message); } catch (x) { return false; }
+    if (!e || !e.id || typeof e.n !== 'string') return false;
+    e.n = e.n.slice(0, 10); e.p = +e.p || 0; e.s = +e.s || 0; e.u = +e.u || 0; e.t = ev.time || 0;
+    if (entries[e.id] && entries[e.id].t > e.t) return false;
+    entries[e.id] = e; return true;
+  }
+
+  let source = null, ready = false;
+  function connect() {
+    if (source) source.close();
+    ready = false;
+    const code = cfg.code;
+    source = new EventSource(`${RELAY}/sci52-${code}/sse?since=all`);
+    source.onopen = () => { $('dot').className = 'dot on'; };
+    source.onmessage = (m) => {
+      if (code !== cfg.code) return;
+      let ev; try { ev = JSON.parse(m.data); } catch (x) { return; }
+      if (ev.event === 'open') { ready = true; render(); return; }
+      if (take(ev)) {
+        const id = JSON.parse(ev.message).id;
+        if (ready) { fresh.add(id); setTimeout(() => { fresh.delete(id); render(); }, 2500); }
+        render();
+      }
+    };
+    source.onerror = () => { $('dot').className = 'dot'; $('statusText').textContent = '연결이 끊겼어요. 자동으로 다시 연결하는 중…'; };
+  }
+
+  function esc(t) { return String(t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c])); }
+  function render() {
+    const list = Object.values(entries).filter(e => !cfg.hidden.includes(e.id))
+      .sort((a, b) => b.p - a.p || b.s - a.s || a.t - b.t);
+    const done = list.filter(e => e.u >= 5).length;
+    $('statusText').textContent = `${list.length}명 참여 중 · 보스까지 끝낸 친구 ${done}명`;
+    const medal = ['🥇','🥈','🥉'];
+    const pod = i => {
+      const e = list[i];
+      if (!e) return `<div class="pod empty g${i + 1}"><div class="m">${medal[i]}</div><div class="n">?</div></div>`;
+      return `<div class="pod g${i + 1}" data-id="${e.id}"><div class="m">${medal[i]}</div><div class="n">${esc(e.n)}</div><div class="p">${e.p}점 · ★${e.s}</div></div>`;
+    };
+    $('podium').innerHTML = pod(1) + pod(0) + pod(2);
+    $('table').innerHTML = list.length ? list.slice(3).map((e, k) => `<div class="row${fresh.has(e.id) ? ' new' : ''}" data-id="${e.id}" title="눌러서 숨기기">
+        <div class="pos">${k + 4}</div><div class="nm">${esc(e.n)}<div class="st">★ ${e.s}개 · ${e.u}/5 스테이지</div></div><div class="pt">${e.p}점</div></div>`).join('')
+      : '<div class="empty-msg">학생들이 QR로 들어와 이름을 적으면 여기에 나타나요 👀</div>';
+    document.querySelectorAll('[data-id]').forEach(el => el.onclick = () => {
+      const e = entries[el.dataset.id];
+      if (e && confirm(`'${e.n}'을(를) 순위판에서 숨길까요?`)) { cfg.hidden.push(e.id); saveCfg(); drawJoin(); render(); }
+    });
+  }
+
+  drawJoin(); render(); connect();
+})();
+</script>
+</body>
+</html>
